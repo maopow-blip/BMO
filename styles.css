@@ -55,6 +55,27 @@ footer {
     margin-top: auto;
 }
 
-footer img#insta-icon{ height: 32px; }
+footer img#insta-icon{
+    margin-top: 10px;
+    height: 64px; }
 
-footer img#email-icon{ height: 32px; }
+footer img#email-icon{
+    margin-top: 10px;
+    height: 64px; }
+
+#bollemap-section, #next-stop-section {
+    height: 220px;
+    padding-top: 80px;
+    text-align: center;
+}
+
+#bollemap-section  { background: url("kop-samlet.png") center / contain no-repeat; }
+#next-stop-section { background: url("bolle-samlet.png") center / contain no-repeat; }
+
+#bollemap-section, #next-stop-section {
+    width: 80%;
+    max-width: 400px;
+}
+
+#bollemap-section  { margin-right: auto; }  /* mug goes left */
+#next-stop-section { margin-left: auto; }   /* bun goes right */
