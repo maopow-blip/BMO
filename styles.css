@@ -1,11 +1,31 @@
-body { margin: 0; }
+html, header {
+    background-image: url("texture-200.png");
+    background-repeat: repeat;
+    background-attachment: fixed; /* lines up the header's tiles with the page's */
+}
+header img#logo{
+    height: 70px;
+}
+
+header img#BMOtext{
+    height: 70px;
+}
+
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;           /* lets us control where the boxes go */
+    flex-direction: column;  /* keep them stacked top to bottom */
+
+}
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 16px;
-    background: #f9d994;
+    background: #ffbf7c;
     position: sticky;
     top: 0;
 }
@@ -28,4 +48,13 @@ header {
 
 img { max-width: 100%; }
 
-footer img { height: 32px; }
+footer {
+    display: flex;
+    justify-content: space-evenly;
+    background-color: #ffbf7c;
+    margin-top: auto;
+}
+
+footer img#insta-icon{ height: 32px; }
+
+footer img#email-icon{ height: 32px; }
