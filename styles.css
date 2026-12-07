@@ -1,1 +1,31 @@
-html {background: coral}
+body { margin: 0; }
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: #f9d994;
+    position: sticky;
+    top: 0;
+}
+
+#sidebar {
+    display: none;
+    flex-direction: column;
+    gap: 20px;
+    width: 60%;
+    padding: 20px;
+    background: #f9d994;
+
+    position: absolute;
+    top: 100%;
+    right: 0;
+}
+/* When the button is clicked, the sidebar toggles a class onto it called "open",
+ we select it with #sidebar.open, then show the sidebar*/
+#sidebar.open { display: flex; }
+
+img { max-width: 100%; }
+
+footer img { height: 32px; }
