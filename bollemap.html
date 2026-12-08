@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>BolleMap</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -23,10 +26,15 @@
 </header>
 
 <main>
-<h1>BolleMap</h1>
+    <h1>Boller på Kort</h1>
 
-<iframe src="https://www.google.com/maps/d/u/0/embed?mid=1ZUClsK04yhmO2FwT91lBbFPBZrCTG4g&ehbc=2E312F&noprof=1" width="640" height="480">
-</iframe>
+    <section class="bollemap-panel">
+        <div id="map"></div>
+        <div id="spot-details">
+            <h2>Stedets oplysninger</h2>
+            <p>Tryk på en markør for at se stedets pris og ratings.</p>
+        </div>
+    </section>
 </main>
 
 <footer>
@@ -38,5 +46,7 @@
         <img id="email-icon" src="mailicon.png" alt="Mail icon">
     </a>
 </footer>
+<script src="main.js"></script>
+<script src="bollemap.js"></script>
 </body>
 </html>
