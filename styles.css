@@ -1,81 +1,215 @@
-html, header {
-    background-image: url("texture-200.png");
-    background-repeat: repeat;
-    background-attachment: fixed; /* lines up the header's tiles with the page's */
-}
-header img#logo{
-    height: 70px;
-}
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap");
 
-header img#BMOtext{
-    height: 70px;
-}
-
-
+/* Font for both mobile and PC */
 body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;           /* lets us control where the boxes go */
-    flex-direction: column;  /* keep them stacked top to bottom */
-
+    font-family: "Fredoka", sans-serif;
 }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+/* Light box behind the intro text so it's easy to read (mobile and PC) */
+#overview-description {
+    background-color: #fff3dc;
     padding: 16px;
-    background: #ffbf7c;
-    position: sticky;
-    top: 0;
+    margin: 16px;
+    border-radius: 12px;
 }
 
-#sidebar {
-    display: none;
-    flex-direction: column;
-    gap: 20px;
-    width: 60%;
-    padding: 20px;
-    background: #f9d994;
-
-    position: absolute;
-    top: 100%;
-    right: 0;
-}
-/* When the button is clicked, the sidebar toggles a class onto it called "open",
- we select it with #sidebar.open, then show the sidebar*/
-#sidebar.open { display: flex; }
-
-img { max-width: 100%; }
-
-footer {
-    display: flex;
-    justify-content: space-evenly;
-    background-color: #ffbf7c;
-    margin-top: auto;
+/* Makes the email icon black (mobile and PC) */
+#email-icon {
+    filter: brightness(0);
 }
 
-footer img#insta-icon{
-    margin-top: 10px;
-    height: 64px; }
+/* Mobile only (phones up to 768px wide) */
+@media (max-width: 768px) {
 
-footer img#email-icon{
-    margin-top: 10px;
-    height: 64px; }
+    html, header {
+        background-image: url("texture-200.png");
+        background-repeat: repeat;
+        background-attachment: fixed; /* lines up the header's tiles with the page's */
+    }
+    header img#logo{
+        height: 70px;
+    }
+    
+    header img#BMOtext{
+        height: 70px;
+    }
+    
+    
+    body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;           /* lets us control where the boxes go */
+        flex-direction: column;  /* keep them stacked top to bottom */
+    
+    }
+    
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px;
+        background: #ffbf7c;
+        position: sticky;
+        top: 0;
+    }
+    
+    #sidebar {
+        display: none;
+        flex-direction: column;
+        gap: 20px;
+        width: 60%;
+        padding: 20px;
+        background: #ffbf7c;
+    
+        position: absolute;
+        top: 100%;
+        right: 0;
+    }
+    /* When the button is clicked, the sidebar toggles a class onto it called "open",
+     we select it with #sidebar.open, then show the sidebar*/
+    #sidebar.open { display: flex; }
 
-#bollemap-section, #next-stop-section {
-    height: 220px;
-    padding-top: 80px;
-    text-align: center;
+    #sidebar a {
+        color: black;
+        text-decoration: none;
+    }
+
+    #sidebar a:hover {
+        text-decoration: underline;
+        color: white;
+    }
+    
+    img { max-width: 100%; }
+    
+    footer {
+        display: flex;
+        justify-content: space-evenly;
+        background-color: #ffbf7c;
+        margin-top: auto;
+    }
+    
+    footer img#insta-icon{
+        margin-top: 10px;
+        height: 64px; }
+    
+    footer img#email-icon{
+        margin-top: 10px;
+        height: 64px; }
+    
+    #bollemap-section, #next-stop-section {
+        height: 220px;
+        padding-top: 80px;
+        text-align: center;
+    }
+    
+    #bollemap-section  { background: url("kop-samlet.png") center / contain no-repeat; }
+    #next-stop-section { background: url("bolle-samlet.png") center / contain no-repeat; }
+    
+    #bollemap-section, #next-stop-section {
+        width: 80%;
+        max-width: 400px;
+    }
+    
+    #bollemap-section  { margin-right: auto; }  /* mug goes left */
+    #next-stop-section { margin-left: auto; }   /* bun goes right */
+
 }
 
-#bollemap-section  { background: url("kop-samlet.png") center / contain no-repeat; }
-#next-stop-section { background: url("bolle-samlet.png") center / contain no-repeat; }
+/* PC (screens wider than 768px) */
+@media (min-width: 769px) {
 
-#bollemap-section, #next-stop-section {
-    width: 80%;
-    max-width: 400px;
+    html, header {
+        background-image: url("texture-200.png");
+        background-repeat: repeat;
+        background-attachment: fixed;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+        padding-left: 48px;
+        padding-right: 48px;
+        background: #ffbf7c;
+        position: sticky;
+        top: 0;
+    }
+
+    header img#logo,
+    header img#BMOtext {
+        height: 90px;
+    }
+
+    header img#BMOtext {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    /* No hamburger on PC, the links are always visible in the header */
+    #menu-button { display: none; }
+
+    #sidebar {
+        display: flex;
+        flex-direction: row;
+        gap: 32px;
+        margin-left: auto;
+    }
+
+    #sidebar a {
+        color: black;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
+
+    #sidebar a:hover {
+        text-decoration: underline;
+        color: white;
+    }
+
+    img { max-width: 100%; }
+
+    #overview-description {
+        max-width: 800px;
+        margin: 40px auto;
+        text-align: center;
+    }
+
+    #bollemap-section, #next-stop-section {
+        width: 40%;
+        max-width: 550px;
+        height: 320px;
+        padding-top: 120px;
+        text-align: center;
+    }
+
+    #bollemap-section  { background: url("kop-samlet.png") center / contain no-repeat; }
+    #next-stop-section { background: url("bolle-samlet.png") center / contain no-repeat; }
+
+    #bollemap-section  { margin-left: 10%; margin-right: auto; }  /* mug goes left */
+    #next-stop-section { margin-right: 10%; margin-left: auto; margin-bottom: 40px; }  /* bun goes right */
+
+    footer {
+        display: flex;
+        justify-content: center;
+        gap: 80px;
+        padding: 10px 0 16px;
+        background-color: #ffbf7c;
+        margin-top: auto;
+    }
+
+    footer img#insta-icon,
+    footer img#email-icon {
+        height: 64px;
+    }
 }
-
-#bollemap-section  { margin-right: auto; }  /* mug goes left */
-#next-stop-section { margin-left: auto; }   /* bun goes right */
