@@ -213,3 +213,32 @@ body {
         height: 64px;
     }
 }
+
+#bmo-stats {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 20px auto;
+    width: 90%
+    max-width: 1000px;
+}
+
+.stat-box {
+    background-color: antiquewhite;
+    border-radius: 12px;
+    padding: 20px;
+    text-allign: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.stat-box h2 {
+    color: sienna;
+    font-size: 32px;
+    margin: 0;
+}
+
+.stat-box p {
+    color: black;
+    margin-bottom: 0;
+}
