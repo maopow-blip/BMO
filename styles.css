@@ -122,7 +122,7 @@ header img:hover {
         max-width: 400px;
     }
     
-    #bollemap-section  { margin-right: auto; }  /* mug goes left */
+    #bollemap-section  { margin-right: auto;}  /* mug goes left */
     #next-stop-section { margin-left: auto; }   /* bun goes right */
 
 }
