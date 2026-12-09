@@ -22,6 +22,15 @@ body {
     filter: brightness(0);
 }
 
+/* Logo and BMO text turn white on hover (mobile and PC) */
+header img {
+    transition: filter 0.2s;
+}
+
+header img:hover {
+    filter: brightness(0) invert(1);
+}
+
 /* Mobile only (phones up to 768px wide) */
 @media (max-width: 768px) {
 
@@ -37,8 +46,6 @@ body {
     header img#BMOtext{
         height: 70px;
     }
-    
-    
     body {
         margin: 0;
         min-height: 100vh;
