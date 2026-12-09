@@ -26,7 +26,7 @@ body {
 @media (max-width: 768px) {
 
     html, header {
-        background-image: url("texture-200.png");
+        background-image: url("texture.png");
         background-repeat: repeat;
         background-attachment: fixed; /* lines up the header's tiles with the page's */
     }
@@ -124,7 +124,7 @@ body {
 @media (min-width: 769px) {
 
     html, header {
-        background-image: url("texture-200.png");
+        background-image: url("texture.png");
         background-repeat: repeat;
         background-attachment: fixed;
     }
