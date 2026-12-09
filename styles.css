@@ -122,7 +122,35 @@ header img:hover {
     }
     
     img { max-width: 100%; }
-    
+
+    #overview-description {
+        flex-direction: column;
+        min-height: 0;
+    }
+    #overview-image {
+        flex-direction: column;
+        min-height: 0;
+    }
+    #overview-text {
+        position: static;
+        transform: none;
+        width: 90%;
+        text-align: center;
+        padding: 20px 0;
+    }
+
+    #overview-image {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    #overview-image img {
+        height: auto;
+        display: block;
+        mask-image: linear-gradient(to bottom, transparent, black 30%);
+    }
+
     footer {
         display: flex;
         justify-content: space-evenly;
