@@ -1,4 +1,25 @@
 @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap");
+#anmeldelse-sektion img{
+  width: 600px;
+}
+
+#anmeldelse-sektion{
+    /* Puts the section in the middle of the page */
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+#anmeldelse-sektion p{
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.anmeldelse-title{
+    display:flex;
+ justify-content: center;
+}
 
 html {
     scroll-behavior: smooth;
