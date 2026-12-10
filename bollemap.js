@@ -8,10 +8,59 @@ map.attributionControl.addAttribution(
     '<a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · © OpenStreetMap'
 );
 
+let routeLine = null;
+let userLocationMarker = null;
+
+document.getElementById("spot-details").addEventListener("click", (event) => {
+    const routeLink = event.target.closest("a[data-route]");
+    if (!routeLink) return;
+
+    event.preventDefault();
+
+    if (!navigator.geolocation) {
+        alert("Din browser understøtter ikke placeringstjenester.");
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        (position) => {
+            const start = [position.coords.latitude, position.coords.longitude];
+            const destination = [
+                Number(routeLink.dataset.latitude),
+                Number(routeLink.dataset.longitude)
+            ];
+
+            if (routeLine) map.removeLayer(routeLine);
+            if (userLocationMarker) map.removeLayer(userLocationMarker);
+
+            routeLine = L.polyline([start, destination], {
+                color: "#f18a38",
+                weight: 5,
+                opacity: 0.9,
+                dashArray: "8 8"
+            }).addTo(map);
+
+            userLocationMarker = L.circleMarker(start, {
+                radius: 8,
+                color: "#5c3926",
+                weight: 2,
+                fillColor: "#f18a38",
+                fillOpacity: 1
+            }).addTo(map).bindPopup("Din placering");
+
+            map.fitBounds(routeLine.getBounds(), {padding: [32, 32]});
+        },
+        () => alert("Vi kunne ikke finde din placering. Tjek browserens placeringstilladelse."),
+        {enableHighAccuracy: true, timeout: 10000}
+    );
+});
+
 const spots = [
     {
         name: "Den Gyldne Krumme",
         area: "Østerbro",
+        address: "Fiktiv adresse på Østerbro, København Ø",
+        reviewUrl: "anmeldelser.html",
         coordinates: [55.7061, 12.5835],
         price: 42,
         ratings: {
@@ -26,6 +75,8 @@ const spots = [
     {
         name: "Morgenbrød & Mælkevejen",
         area: "Nørrebro",
+        address: "Fiktiv adresse på Nørrebro, København N",
+        reviewUrl: "anmeldelser.html",
         coordinates: [55.6915, 12.5592],
         price: 35,
         ratings: {
@@ -40,6 +91,8 @@ const spots = [
     {
         name: "Smørklatten",
         area: "Vesterbro",
+        address: "Fiktiv adresse på Vesterbro, København V",
+        reviewUrl: "anmeldelser.html",
         coordinates: [55.6698, 12.5541],
         price: 38,
         ratings: {
@@ -54,6 +107,8 @@ const spots = [
     {
         name: "Bollehjørnet",
         area: "Indre By",
+        address: "Fiktiv adresse i Indre By, København K",
+        reviewUrl: "anmeldelser.html",
         coordinates: [55.6814, 12.5702],
         price: 32,
         ratings: {
@@ -68,6 +123,8 @@ const spots = [
     {
         name: "Ostens Venner",
         area: "Frederiksberg",
+        address: "Fiktiv adresse på Frederiksberg",
+        reviewUrl: "anmeldelser.html",
         coordinates: [55.6819, 12.5328],
         price: 45,
         ratings: {
@@ -82,6 +139,8 @@ const spots = [
     {
         name: "Den Flade Tallerken",
         area: "Christianshavn",
+        address: "Fiktiv adresse på Christianshavn, København K",
+        reviewUrl: "anmeldelser.html",
         coordinates: [55.6732, 12.5931],
         price: 29,
         ratings: {
@@ -96,6 +155,8 @@ const spots = [
     {
         name: "Kaffekoppen & Krummen",
         area: "Amagerbro",
+        address: "Fiktiv adresse på Amagerbro, København S",
+        reviewUrl: "anmeldelser.html",
         coordinates: [55.6628, 12.6137],
         price: 36,
         ratings: {
@@ -110,6 +171,8 @@ const spots = [
     {
         name: "Surdejsdrømmen",
         area: "Nordvest",
+        address: "Fiktiv adresse i Nordvest, København NV",
+        reviewUrl: "anmeldelser.html",
         coordinates: [55.7011, 12.5371],
         price: 40,
         ratings: {
@@ -124,6 +187,8 @@ const spots = [
     {
         name: "Den Lunkne Bolle",
         area: "Sydhavnen",
+        address: "Fiktiv adresse i Sydhavnen, København SV",
+        reviewUrl: "anmeldelser.html",
         coordinates: [55.6505, 12.5437],
         price: 20,
         ratings: {
@@ -138,6 +203,8 @@ const spots = [
     {
         name: "Bolle med Udsigt",
         area: "Refshaleøen",
+        address: "Fiktiv adresse på Refshaleøen, København K",
+        reviewUrl: "anmeldelser.html",
         coordinates: [55.6950, 12.6180],
         price: 50,
         ratings: {
@@ -202,6 +269,20 @@ spots.forEach((spot) => {
         popupAnchor: [0, -18]
     });
     const marker = L.marker(spot.coordinates, {icon: ratingIcon}).addTo(map);
+
+    marker.on("click", () => {
+        const details = document.getElementById("spot-details");
+
+        details.innerHTML = `
+            <h2>${spot.name}</h2>
+            <p>${spot.area}</p>
+            <p><strong>Adresse:</strong> <a class="spot-route-link" href="#map"
+                data-route="true"
+                data-latitude="${spot.coordinates[0]}"
+                data-longitude="${spot.coordinates[1]}">${spot.address}</a></p>
+            <a href="${spot.reviewUrl}">Læs anmeldelser</a>
+        `;
+    });
 
     marker.bindPopup(`
     <div class="spot-popup">

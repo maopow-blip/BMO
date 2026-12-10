@@ -350,6 +350,15 @@ header img:hover {
     background-color: #fffdf8;
     border-radius: 0.5rem;
 }
+
+.spot-route-link {
+    color: #5c3926;
+    text-underline-offset: 2px;
+}
+
+.spot-route-link:hover {
+    color: #b9692e;
+}
 .rating-toggle {
     display: flex;
     gap: 6px;
