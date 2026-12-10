@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bolledata</title>
+    <title>BolleData</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
 </head>
 
 <body>
@@ -17,16 +18,34 @@
 
     <nav id="sidebar">
         <a href="index.html"> Forside </a>
-        <a href="anmeldelser.html"> Anmeldelser </a>
         <a href="bollemap.html"> Bollemap </a>
+        <a href="bolledata.html"> Bolledata </a>
+        <a href="anmeldelser.html"> Anmeldelser </a>
         <a href="fremtidge-besøg.html"> Fremtidige besøg </a>
         <a href="merch.html"> Merch </a>
-        <a href="bolledata.html"> Bolledata </a>
     </nav>
 </header>
 
 <main>
-    //
+    <h1>BolleBasen</h1>
+    <p>
+        Herunder kan man se dem med den højeste bmo-score, samt andre diagrammer!
+    <br><br>
+    I kan se vores hjemmelavet formel på bmo-scoren længere nede :)
+    </p>
+
+    <section id="charts">
+        <canvas id="bmo-charts"></canvas>
+
+    </section>
+
+    <section id="formula">
+
+    </section>
+
+    <section id="review-table">
+
+    </section>
 </main>
 
 <footer>

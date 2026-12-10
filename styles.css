@@ -32,10 +32,40 @@ body {
 
 /* Light box behind the intro text so it's easy to read (mobile and PC) */
 #overview-description {
+    position: relative;
+    min-height: 500px;
     background-color: #fff3dc;
-    padding: 16px;
-    margin: 16px;
-    border-radius: 12px;
+    padding: 0;
+    margin: 0;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+    max-width: none;
+}
+
+#overview-text {
+    position: absolute;
+    left: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 35%;
+    text-align: left;
+}
+#overview-image {
+    position: absolute;
+    right: 0%;
+    top: 0%;
+    width: 60%;
+    height: 100%;
+}
+
+#overview-image img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mask-image: linear-gradient(to right, transparent, black 35%);
 }
 
 /* Makes the email icon black (mobile and PC) */
@@ -113,7 +143,35 @@ header img:hover {
     }
     
     img { max-width: 100%; }
-    
+
+    #overview-description {
+        flex-direction: column;
+        min-height: 0;
+    }
+    #overview-image {
+        flex-direction: column;
+        min-height: 0;
+    }
+    #overview-text {
+        position: static;
+        transform: none;
+        width: 90%;
+        text-align: center;
+        padding: 20px 0;
+    }
+
+    #overview-image {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    #overview-image img {
+        height: auto;
+        display: block;
+        mask-image: linear-gradient(to bottom, transparent, black 30%);
+    }
+
     footer {
         display: flex;
         justify-content: space-evenly;
@@ -175,6 +233,7 @@ header img:hover {
         background: #ffbf7c;
         position: sticky;
         top: 0;
+        z-index: 10;
     }
 
     header img#logo,
@@ -211,12 +270,6 @@ header img:hover {
     }
 
     img { max-width: 100%; }
-
-    #overview-description {
-        max-width: 800px;
-        margin: 40px auto;
-        text-align: center;
-    }
 
     #bollemap-section, #next-stop-section {
         width: 40%;
@@ -318,3 +371,5 @@ header img:hover {
     background-color: #fffdf8;
     border-radius: 0.5rem;
 }
+
+
