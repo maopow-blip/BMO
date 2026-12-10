@@ -1,19 +1,42 @@
 @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap");
 #anmeldelse-sektion img{
-  width: 600px;
+  width: 450px;
+    flex-shrink: 0;
+}
+
+#anmeldelse-intro {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    font-size: 30px;
 }
 
 #anmeldelse-sektion{
     /* Puts the section in the middle of the page */
     max-width: 1000px;
     margin: 0 auto;
-    display: flex;
     flex-direction: column;
+    display: flex;
     justify-content: center;
+}
+
+#anmeldelse-sektion h1{
+    background-color: #fff3dc;
+}
+
+.anmeldelse-tekst {
+    background-color: #fff3dc;
+    padding: 20px;
+    border-radius: 12px;
 }
 #anmeldelse-sektion p{
     display: flex;
     flex-wrap: wrap;
+}
+.anmeldelse {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
 }
 
 .anmeldelse-title{
@@ -203,6 +226,32 @@ header img:hover {
     
     #bollemap-section  { margin-right: auto;}  /* mug goes left */
     #next-stop-section { margin-left: auto; }   /* bun goes right */
+
+    /* Anmeldelser page on the phone */
+    #anmeldelse-intro {
+        font-size: 16px;          /* 30px makes the h1 and h2 way too big on a small screen */
+        padding: 0 16px;
+    }
+
+    #anmeldelse-sektion {
+        padding: 0 16px;          /* space so the boxes don't touch the edge of the screen */
+        gap: 30px;                /* space between the two reviews */
+    }
+
+    .anmeldelse-title {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .anmeldelse {
+        flex-direction: column;   /* picture on top, text under it, instead of side by side */
+        gap: 16px;
+    }
+
+    #anmeldelse-sektion img {
+        width: 100%;              /* the picture fills the phone's width instead of 450px */
+        height: auto;
+    }
 
 }
 
