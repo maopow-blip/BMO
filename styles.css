@@ -140,6 +140,17 @@ header img:hover {
     
     header img#BMOtext{
         height: 70px;
+        /* dead middle of the header, no matter what's left and right of it */
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    /* the link around the logo + text: keep them side by side, no underline */
+    header a {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
     }
     body {
         margin: 0;
@@ -280,15 +291,20 @@ header img:hover {
         z-index: 10;
     }
 
+    /* logo + text shrink a bit on smaller PC screens (between 60px and 90px tall) */
     header img#logo,
     header img#BMOtext {
-        height: 90px;
+        height: clamp(60px, 7vw, 90px);
     }
 
-    header img#BMOtext {
-        position: absolute;
-        left: 30%;
-        transform: translateX(-50%);
+    /* logo and BMO text sit next to each other, in the normal flow,
+       so they can never end up on top of the links */
+    header a {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-shrink: 0;
+        text-decoration: none;
     }
 
     /* No hamburger on PC, the links are always visible in the header */
@@ -297,7 +313,9 @@ header img:hover {
     #sidebar {
         display: flex;
         flex-direction: row;
-        gap: 32px;
+        flex-wrap: wrap;              /* links go to a second line if there's no room */
+        justify-content: flex-end;
+        gap: 12px clamp(16px, 2.5vw, 32px);
         margin-left: auto;
     }
 
