@@ -1,52 +1,52 @@
 @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap");
-#anmeldelse-sektion img{
-  width: 450px;
-    flex-shrink: 0;
-}
-
-#anmeldelse-intro {
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    font-size: 30px;
-}
-
-#anmeldelse-sektion{
-    /* Puts the section in the middle of the page */
-    max-width: 1000px;
-    margin: 0 auto;
-    flex-direction: column;
-    display: flex;
-    justify-content: center;
-}
-
-#anmeldelse-sektion h1{
-    background-color: #fff3dc;
-}
-
-.anmeldelse-tekst {
-    background-color: #fff3dc;
-    padding: 20px;
-    border-radius: 12px;
-}
-#anmeldelse-sektion p{
-    display: flex;
-    flex-wrap: wrap;
-}
-.anmeldelse {
-    display: flex;
-    gap: 30px;
-    align-items: flex-start;
-}
-
-.anmeldelse-title{
-    display:flex;
- justify-content: center;
-}
 
 html {
     scroll-behavior: smooth;
 }
+.button {
+    font-family: "Fredoka", sans-serif;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    padding: 20px;
+    background: #FFBF7C;
+    border: 3px solid black;
+    cursor: pointer;
+}
+
+.button-nav {
+    font-family: "Fredoka", sans-serif;
+    font-size: 1.1rem;
+    border-radius: 1000px;
+    padding: 15px;
+    background: #FB661F;
+    border: 2px solid black;
+    cursor: pointer;
+}
+
+
+
+#anmeldelse-intro{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    background: #FAEBD7;
+}
+.anmeldelse-title{
+    text-align: center;
+
+}
+.anmeldelse {
+    display: flex;
+    gap: 20px;
+    margin: 10px;
+}
+
+.anmeldelse-tekst{
+    background: #FAEBD7;
+    padding: 20px;
+    border-radius: 15px;
+}
+
 
 /* Font for both mobile and PC */
 body {
@@ -227,32 +227,6 @@ header img:hover {
     #bollemap-section  { margin-right: auto;}  /* mug goes left */
     #next-stop-section { margin-left: auto; }   /* bun goes right */
 
-    /* Anmeldelser page on the phone */
-    #anmeldelse-intro {
-        font-size: 16px;          /* 30px makes the h1 and h2 way too big on a small screen */
-        padding: 0 16px;
-    }
-
-    #anmeldelse-sektion {
-        padding: 0 16px;          /* space so the boxes don't touch the edge of the screen */
-        gap: 30px;                /* space between the two reviews */
-    }
-
-    .anmeldelse-title {
-        font-size: 24px;
-        text-align: center;
-    }
-
-    .anmeldelse {
-        flex-direction: column;   /* picture on top, text under it, instead of side by side */
-        gap: 16px;
-    }
-
-    #anmeldelse-sektion img {
-        width: 100%;              /* the picture fills the phone's width instead of 450px */
-        height: auto;
-    }
-
 }
 
 /* PC (screens wider than 768px) */
@@ -419,6 +393,67 @@ header img:hover {
     padding: 1rem;
     background-color: #fffdf8;
     border-radius: 0.5rem;
+}
+
+.spot-route-link {
+    color: #5c3926;
+    text-underline-offset: 2px;
+}
+
+.spot-route-link:hover {
+    color: #b9692e;
+}
+.rating-toggle {
+    display: flex;
+    gap: 6px;
+    margin: 10px 0;
+}
+
+.rating-toggle button {
+    padding: 5px 10px;
+    border: 1px solid #d6c9b4;
+    border-radius: 6px;
+    background: #fffdf8;
+    cursor: pointer;
+}
+
+.rating-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.rating-buns {
+    display: flex;
+    gap: 2px;
+}
+
+.rating-bun {
+    display: inline-block;
+    width: 13px;
+    height: 10px;
+    border: 1px solid #7e471f;
+    border-radius: 55% 55% 35% 35% / 80% 80% 25% 25%;
+    background: linear-gradient(
+            to right,
+            var(--bun-color) 0 var(--fill),
+            #f5ebd7 var(--fill) 100%
+    );
+}
+
+
+.rating-toggle button[aria-pressed="true"] {
+    background-color: #f6ebd6;
+    border-color: #5c3926;
+    box-shadow: inset 0 0 0 1px #5c3926;
+    font-weight: 700;
+}
+
+.rating-toggle button[aria-pressed="false"] {
+    background-color: #fffdf8;
+    color: #715c49;
 }
 
 

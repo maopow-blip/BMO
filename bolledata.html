@@ -14,7 +14,7 @@
     <img id = "logo" src="Logo.png" alt ="logo"> <img id = "BMOtext" src="BMOtext.png" alt ="BMO text icon">
     </a>
 
-    <button id="menu-button">☰</button>
+    <button class ="button-nav" id="menu-button">☰</button>
 
     <nav id="sidebar">
         <a href="index.html"> Forside </a>
@@ -27,25 +27,53 @@
 </header>
 
 <main>
-    <h1>BolleBasen</h1>
+<section id="bollebase-intro">
+    <h1>Bollebasen</h1>
+    <h3>Hvor finder man egentlig den bedste BMO?</h3>
+
+    <p>Gå på opdagelse i vores Bollebase, sammenlign scores,
+        og find din næste BMO-favorit.</p>
+</section>
+
+<section id="charts">
+    <canvas id="bmo-charts"></canvas>
+
+</section>
+
+<section id="review-table">
+
+</section>
+
+<section id="formula">
+    <h2>Sådan regner vi scoren</h2>
+
+        <div id="formel-container">
+
+            <div class="bmoformel">
+                <img src="bmoscore.png" alt="BMO-score">
+
+                <div class="bmobeskrivelse">
+                    <p>BMO score er vores hjemmebryggede formel, der beskriver den bedste bolle, smør og ost.</p>
+                </div>
+            </div>
+
+
+            <div class="kitscore">
+                <img src="kitscore.png" alt="KIT-score">
+                <div class="kitbeskrivelse">
+                    <p>Kit score er en udvidelse, der også tager kaffen og det søde med i betragtning.</p>
+                </div>
+            </div>
+
+        </div>
+
     <p>
-        Herunder kan man se dem med den højeste bmo-score, samt andre diagrammer!
-    <br><br>
-    I kan se vores hjemmelavet formel på bmo-scoren længere nede :)
+        Første led er et vægtet gennemsnit af karakterer fra 1 til 6, hvor bollen altid vejer tungest.
+        Andet led er et strafpoint for ujævnhed, så en fantastisk ost ikke kan redde en kedelig bolle.
+        Begge scorer afrundes til én decimal.
     </p>
+</section>
 
-    <section id="charts">
-        <canvas id="bmo-charts"></canvas>
-
-    </section>
-
-    <section id="formula">
-
-    </section>
-
-    <section id="review-table">
-
-    </section>
 </main>
 
 <footer>
