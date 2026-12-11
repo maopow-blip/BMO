@@ -589,4 +589,46 @@ header img:hover {
     outline-offset: 2px;
 }
 
+#main-fremtidig-besøg{
+    text-align: center;
+    margin: 20px;
+}
+form {
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+/* text fields in the form, same look as .button */
+form input,
+form textarea {
+    width: 100%;
+    box-sizing: border-box;      /* padding + border count inside the 100% width */
+    font-family: "Fredoka", sans-serif;
+    font-size: 1rem;
+    color: #5c3926;
+    background-color: #fff3dc;
+    border: 2px solid #5c3926;
+    border-radius: 12px;
+    padding: 10px 12px;
+    box-shadow: 0 3px 0 #5c3926;
+}
+
+form textarea {
+    min-height: 100px;
+    resize: vertical;            /* can only be dragged taller, not wider */
+}
+
+form input:focus,
+form textarea:focus {
+    outline: 3px solid #f18a38;
+    outline-offset: 2px;
+}
+
+#main-fremtidig-besøg section {
+    background: #FAEBD7;
+    padding: 15px;
+    max-width: 500px;
+    border-radius: 20px;
+   margin: 0 auto;
+}
 
