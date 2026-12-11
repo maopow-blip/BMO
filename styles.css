@@ -3,6 +3,27 @@
 html {
     scroll-behavior: smooth;
 }
+.button {
+    font-family: "Fredoka", sans-serif;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    padding: 20px;
+    background: #FFBF7C;
+    border: 3px solid black;
+    cursor: pointer;
+}
+
+.button-nav {
+    font-family: "Fredoka", sans-serif;
+    font-size: 1.1rem;
+    border-radius: 1000px;
+    padding: 15px;
+    background: #FB661F;
+    border: 2px solid black;
+    cursor: pointer;
+}
+
+
 
 #anmeldelse-intro{
     display: flex;
