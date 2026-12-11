@@ -3,6 +3,48 @@
 html {
     scroll-behavior: smooth;
 }
+/* .button and .button-nav use the same look as the map buttons (.map-actions button) */
+.button,
+.button-nav {
+    font-family: "Fredoka", sans-serif;
+    font-weight: 600;
+    line-height: 1.2;
+    border: 2px solid #5c3926;
+    border-radius: 12px;
+    background-color: #fff3dc;
+    color: #5c3926;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #5c3926;
+}
+
+.button {
+    font-size: 1.1rem;
+    padding: 12px 24px;
+}
+
+.button-nav {
+    font-size: 1.2rem;
+    padding: 6px 12px;
+}
+
+.button:hover,
+.button-nav:hover {
+    background-color: #ffbf7c;
+}
+
+.button:active,
+.button-nav:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #5c3926;
+}
+
+.button:focus-visible,
+.button-nav:focus-visible {
+    outline: 3px solid #f18a38;
+    outline-offset: 2px;
+}
+
+
 
 #anmeldelse-intro{
     display: flex;
@@ -457,6 +499,12 @@ header img:hover {
     line-height: 1.2;
     cursor: pointer;
     box-shadow: 0 3px 0 #5c3926;
+    max-width: 400px;
+    margin: 10px;
+}
+
+.bollemap-title {
+    text-align: center;
 }
 
 .map-actions button:hover {
@@ -467,9 +515,9 @@ header img:hover {
     transform: translateY(2px);
     box-shadow: 0 1px 0 #5c3926;
 }
-
 .map-actions button:focus-visible {
     outline: 3px solid #f18a38;
     outline-offset: 2px;
 }
+
 
