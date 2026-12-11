@@ -70,15 +70,15 @@ function csvToData() {
 
             // 3rd chart - Shows the average cost for buying bmo from the different cities
             function averageBMO(){
-                let cities = arrayobj.map(obj => obj.By)
-                let uniqueCities = [...new Set(cities)]
+                let cities = arrayobj.map(obj => obj.By) // All the cities from every café
+                let uniqueCities = [...new Set(cities)] // So the cities don't get repeated
 
                 let averagePrice = uniqueCities.map(city =>{
-                    let cafeInCity = arrayobj.filter(obj => obj.By === city)
+                    let cafeInCity = arrayobj.filter(obj => obj.By === city) // finds the current city to calculate the price for that
                     let totalPrice = cafeInCity.reduce(function(a, b){
                         return a+Number(b.Pris_BMO)
-                    },0)
-                    return totalPrice/cafeInCity.length
+                    },0) // Calculates the sum of that
+                    return totalPrice/cafeInCity.length // Divides the sum with how many café's in that city
                 })
 
                 const ctx = document.querySelector('#average-BMO-city').getContext('2d');
