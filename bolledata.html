@@ -45,21 +45,21 @@
 
     <div class="chart-box2">
     <h2>Forskellen mellem pris og kvalitet</h2>
-    <p>Har kvalitet og pris en korrelation til hinanden?
-        <br><i>*Baseret på deres KIT-score og KIT-pris (I DKK)*</i></p>
+    <p>Har kvalitet og pris en korrelation til hinanden?</p>
     <canvas id="price-quality-chart"></canvas>
+        <p><i>*Baseret på deres KIT-score og KIT-pris (I DKK)*</i></p>
     <p><i>*Pris på 0 Kr = Ingen pris angivet*</i></p>
     <br>
     </div>
 
     <div class="chart-box3">
     <h2>Gennemsnitlig pris på BMO-Pris i de forskellige byer</h2>
-    <p>Hvor meget en BMO koster i de forskellige byer.
-        <br><i>
+    <p>Hvor meget en BMO koster i de forskellige byer.</p>
+    <canvas id="average-BMO-city"></canvas>
+        <p><i>
             *Vær opmærksom på, at det ikke er en nøjagtig repræsentation på kosten fra hver by,
             da vi ikke har været i lige mange BMO-cafér i alle byer.*
             <br> Baseret på BMO-pris</i></p>
-    <canvas id="average-BMO-city"></canvas>
     </div>
 
 </section>
@@ -102,7 +102,15 @@
 </section>
 
     <section id="review-table">
+        <h2>Oversigt over BMO-caféer</h2>
 
+        <table id="bmo-table">
+            <thead>
+                <tr id="table-header"></tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+
+        </table>
     </section>
 
 
