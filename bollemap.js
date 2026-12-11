@@ -219,10 +219,18 @@ const spots = [
 ];
 
 function getKitScore(spot) {
-    function showSpotResults(title, spotsToShow) {
-        const details = document.getElementById("spot-details");
+    const ratings = Object.values(spot.ratings).flatMap((rating) => [
+        rating.guests,
+        rating.owner
+    ]);
 
-        details.innerHTML = `
+    return ratings.reduce((sum, score) => sum + score, 0) / ratings.length;
+}
+
+function showSpotResults(title, spotsToShow) {
+    const details = document.getElementById("spot-details");
+
+    details.innerHTML = `
         <h2>${title}</h2>
         <ol>
             ${spotsToShow.map((spot) => `
@@ -239,29 +247,23 @@ function getKitScore(spot) {
             `).join("")}
         </ol>
     `;
-    }
-    document.getElementById("top-rated-button").addEventListener("click", () => {
-        const bestSpots = [...spots]
-            .sort((a, b) => getKitScore(b) - getKitScore(a))
-            .slice(0, 3);
-
-        showSpotResults("3 Bedste", bestSpots);
-    });
-    document.getElementById("cheapest-spot-button").addEventListener("click", () => {
-        const cheapestSpots = [...spots]
-            .sort((a, b) => a.price - b.price)
-            .slice(0, 3);
-
-        showSpotResults("3 Billigste", cheapestSpots);
-    });
-    const ratings = Object.values(spot.ratings).flatMap((rating) => [
-        rating.guests,
-        rating.owner
-    ]);
-
-    return ratings.reduce((sum, score) => sum + score, 0) / ratings.length;
 }
 
+document.getElementById("top-rated-button").addEventListener("click", () => {
+    const bestSpots = [...spots]
+        .sort((a, b) => getKitScore(b) - getKitScore(a))
+        .slice(0, 3);
+
+    showSpotResults("3 Bedste", bestSpots);
+});
+
+document.getElementById("cheapest-spot-button").addEventListener("click", () => {
+    const cheapestSpots = [...spots]
+        .sort((a, b) => a.price - b.price)
+        .slice(0, 3);
+
+    showSpotResults("3 Billigste", cheapestSpots);
+});
 
 const ratingCategories = [
     ["Bolle", "bun"],
