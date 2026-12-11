@@ -15,7 +15,7 @@
 <body>
 <header>
     <a href="index.html">
-        <img id = "logo" src="Logo.png" alt ="logo"> <img id = "BMOtext" src="BMOtext.png" alt ="BMO text icon">
+        <img id="logo" src="Logo.png" alt="logo"> <img id="BMOtext" src="BMOtext.png" alt="BMO text icon">
     </a>
     <button class ="button-nav" id="menu-button">☰</button>
 
@@ -30,10 +30,20 @@
 </header>
 
 <main>
-    <h1>Boller på Kort</h1>
+    <h1 class="bollemap-title">Boller på Kort</h1>
+    <div class="map-actions">
+        <button id="cheapest-spot-button" type="button">
+            Billigste BMO inden for 5 km
+        </button>
+
+        <button id="top-rated-button" type="button">
+            3 nærmeste med bedst rating
+        </button>
+    </div>
 
     <section class="bollemap-panel">
-        <div id="map"></div>
+        <div id="map">
+        </div>
         <div id="spot-details">
             <h2>Stedets oplysninger</h2>
             <p>Vælg en pin på kortet for at se stedets oplysninger.</p>
