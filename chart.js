@@ -14,7 +14,7 @@ function csvToData() {
             })
             console.log(arrayobj)
 
-            // Chart for top 10 café's with the highest kit-score
+            // 1st Chart - Top 10 café's with the highest kit-score
             function top10() {
                 let sortedData = arrayobj.toSorted(function(a, b){
                     return Number(b.KIT_Score) - Number(a.KIT_Score)
@@ -26,7 +26,7 @@ function csvToData() {
                     data:{
                         labels: sortedData.slice(0,10).map(obj => obj.Navn), // So it shows the name of the top 10 café's
                         datasets: [{
-                            label: 'KIT-score',
+                            label: 'Top 10 BMO-cafés KIT-score',
                             data: sortedData.slice(0,10).map(obj => Number(obj.KIT_Score)), // So the data is based on the (top 10) café's KIT-score
                         }]
                     },
@@ -39,12 +39,15 @@ function csvToData() {
 
             // 2nd chart - shows the connection between price and quality
             function priceQuality(){
+                let zeroPrice = arrayobj.filter(obj => Number(obj.Pris_kit) === 0)
+                console.log(zeroPrice)
+
                 const ctx = document.querySelector('#price-quality-chart').getContext('2d');
                 const chart = new Chart(ctx,{
                     type: 'scatter',
                     data:{
                         datasets: [{
-                            label: 'Difference between price and quality',
+                            label: 'Forskellen på pris og kvalitet',
                             data: arrayobj.map(obj => ({
                                 x: Number(obj.Pris_kit),
                                 y: Number(obj.KIT_Score)
@@ -65,10 +68,32 @@ function csvToData() {
             }
             priceQuality()
 
-            function average(){
+            // 3rd chart - Shows the average cost for buying bmo from the different cities
+            function averageBMO(){
+                let cities = arrayobj.map(obj => obj.By)
+                let uniqueCities = [...new Set(cities)]
 
+                let averagePrice = uniqueCities.map(city =>{
+                    let cafeInCity = arrayobj.filter(obj => obj.By === city)
+                    let totalPrice = cafeInCity.reduce(function(a, b){
+                        return a+Number(b.Pris_BMO)
+                    },0)
+                    return totalPrice/cafeInCity.length
+                })
+
+                const ctx = document.querySelector('#average-BMO-city').getContext('2d');
+                const chart = new Chart(ctx,{
+                    type: 'bar',
+                    data:{
+                        labels: uniqueCities,
+                        datasets: [{
+                            label: 'Gennemsnittet af BMO i de forskellige byer',
+                            data: averagePrice
+                        }]
+                    }
+                })
             }
-            average()
+            averageBMO()
         })
 }
 
