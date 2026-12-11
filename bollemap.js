@@ -217,6 +217,54 @@ const spots = [
         }
     }
 ];
+
+function getKitScore(spot) {
+    const ratings = Object.values(spot.ratings).flatMap((rating) => [
+        rating.guests,
+        rating.owner
+    ]);
+
+    return ratings.reduce((sum, score) => sum + score, 0) / ratings.length;
+}
+
+function showSpotResults(title, spotsToShow) {
+    const details = document.getElementById("spot-details");
+
+    details.innerHTML = `
+        <h2>${title}</h2>
+        <ol>
+            ${spotsToShow.map((spot) => `
+                <li>
+                    <a href="#map"
+                       data-route="true"
+                       data-latitude="${spot.coordinates[0]}"
+                       data-longitude="${spot.coordinates[1]}">
+                        ${spot.name}
+                    </a>
+                    — KIT: ${getKitScore(spot).toFixed(1)}/6
+                    — ${spot.price} kr.
+                </li>
+            `).join("")}
+        </ol>
+    `;
+}
+
+document.getElementById("top-rated-button").addEventListener("click", () => {
+    const bestSpots = [...spots]
+        .sort((a, b) => getKitScore(b) - getKitScore(a))
+        .slice(0, 3);
+
+    showSpotResults("3 Bedste", bestSpots);
+});
+
+document.getElementById("cheapest-spot-button").addEventListener("click", () => {
+    const cheapestSpots = [...spots]
+        .sort((a, b) => a.price - b.price)
+        .slice(0, 3);
+
+    showSpotResults("3 Billigste", cheapestSpots);
+});
+
 const ratingCategories = [
     ["Bolle", "bun"],
     ["Ost", "cheese"],
@@ -252,14 +300,7 @@ function makeRatingRows(spot, source) {
 }
 
 spots.forEach((spot) => {
-    const allRatings = Object.values(spot.ratings).flatMap((rating) => [
-        rating.guests,
-        rating.owner
-    ]);
-
-    const averageRating =
-        allRatings.reduce((sum, rating) => sum + rating, 0) / allRatings.length;
-
+    const averageRating = getKitScore(spot);
     const iconNumber = Math.max(1, Math.min(6, Math.round(averageRating)));
 
     const ratingIcon = L.icon({
