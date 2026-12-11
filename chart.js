@@ -94,6 +94,26 @@ function csvToData() {
                 })
             }
             averageBMO()
+
+            // Table - shows their Excel table they made
+            function showTable(){
+                for (let i = 0; i < arrayobj.length; i++){ // Outer loop - Goes through every row in the arrayobj
+                    const rows = document.createElement("tr")
+                    const headerRow = document.getElementById("table-header")
+
+                    for (let k = 0; k < headers.length; k++){ // Inner loop - Goes through every header for the 'headers' array
+                        const head = document.createElement("th")
+                        head.textContent = headers[k] // Takes the answer and puts it in the 'k' value
+                        headerRow.appendChild(head)
+
+                        const cells = document.createElement("td")
+                        cells.textContent = arrayobj[i][headers[k]] // Finds the value in the arrayobj through the header[k] key and puts it in the <td>, that we created
+                        rows.appendChild(cells)
+                    }
+                    document.getElementById("table-body").appendChild(rows)
+                }
+            }
+            showTable()
         })
 }
 
