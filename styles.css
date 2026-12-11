@@ -3,24 +3,45 @@
 html {
     scroll-behavior: smooth;
 }
-.button {
+/* .button and .button-nav use the same look as the map buttons (.map-actions button) */
+.button,
+.button-nav {
     font-family: "Fredoka", sans-serif;
-    font-size: 1.1rem;
-    border-radius: 50px;
-    padding: 20px;
-    background: #FFBF7C;
-    border: 3px solid black;
+    font-weight: 600;
+    line-height: 1.2;
+    border: 2px solid #5c3926;
+    border-radius: 12px;
+    background-color: #fff3dc;
+    color: #5c3926;
     cursor: pointer;
+    box-shadow: 0 3px 0 #5c3926;
+}
+
+.button {
+    font-size: 1.1rem;
+    padding: 12px 24px;
 }
 
 .button-nav {
-    font-family: "Fredoka", sans-serif;
-    font-size: 1.1rem;
-    border-radius: 1000px;
-    padding: 15px;
-    background: #FB661F;
-    border: 2px solid black;
-    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 6px 12px;
+}
+
+.button:hover,
+.button-nav:hover {
+    background-color: #ffbf7c;
+}
+
+.button:active,
+.button-nav:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #5c3926;
+}
+
+.button:focus-visible,
+.button-nav:focus-visible {
+    outline: 3px solid #f18a38;
+    outline-offset: 2px;
 }
 
 
@@ -119,6 +140,17 @@ header img:hover {
     
     header img#BMOtext{
         height: 70px;
+        /* dead middle of the header, no matter what's left and right of it */
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    /* the link around the logo + text: keep them side by side, no underline */
+    header a {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
     }
     body {
         margin: 0;
@@ -259,15 +291,20 @@ header img:hover {
         z-index: 10;
     }
 
+    /* logo + text shrink a bit on smaller PC screens (between 60px and 90px tall) */
     header img#logo,
     header img#BMOtext {
-        height: 90px;
+        height: clamp(60px, 7vw, 90px);
     }
 
-    header img#BMOtext {
-        position: absolute;
-        left: 30%;
-        transform: translateX(-50%);
+    /* logo and BMO text sit next to each other, in the normal flow,
+       so they can never end up on top of the links */
+    header a {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-shrink: 0;
+        text-decoration: none;
     }
 
     /* No hamburger on PC, the links are always visible in the header */
@@ -276,7 +313,9 @@ header img:hover {
     #sidebar {
         display: flex;
         flex-direction: row;
-        gap: 32px;
+        flex-wrap: wrap;              /* links go to a second line if there's no room */
+        justify-content: flex-end;
+        gap: 12px clamp(16px, 2.5vw, 32px);
         margin-left: auto;
     }
 
@@ -454,6 +493,49 @@ header img:hover {
 .rating-toggle button[aria-pressed="false"] {
     background-color: #fffdf8;
     color: #715c49;
+}
+.map-actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.map-actions button {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 8px;
+    border: 2px solid #5c3926;
+    border-radius: 12px;
+    background-color: #fff3dc;
+    color: #5c3926;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #5c3926;
+    max-width: 400px;
+    margin: 10px;
+}
+
+.bollemap-title {
+    text-align: center;
+}
+
+.map-actions button:hover {
+    background-color: #ffbf7c;
+}
+
+.map-actions button:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #5c3926;
+}
+.map-actions button:focus-visible {
+    outline: 3px solid #f18a38;
+    outline-offset: 2px;
 }
 
 

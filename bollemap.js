@@ -275,7 +275,8 @@ spots.forEach((spot) => {
 
         details.innerHTML = `
             <h2>${spot.name}</h2>
-            <p>${spot.area}</p>
+            <p><strong>Område:</strong> ${spot.area}</p>
+            <p><strong>Samlet KIT-score:</strong> ${averageRating.toFixed(1)}/6</p>
             <p><strong>Adresse:</strong> <a class="spot-route-link" href="#map"
                 data-route="true"
                 data-latitude="${spot.coordinates[0]}"
