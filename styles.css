@@ -482,6 +482,57 @@ header img:hover {
     );
 }
 
+#formel-container {
+    display: flex;
+    gap: 30px;
+}
+
+.bmoformel, .kitscore {
+    flex: 1;
+    min-width: 0;
+}
+
+#formel-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+#formula {
+    background-color: #fff3dc;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 20px;
+}
+#formula > p {
+    text-align: center;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+#formula h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.bmoformel, .kitscore {
+    flex: 1;
+    min-width: 0;
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.bmobeskrivelse, .kitbeskrivelse {
+    background-color: #fff3dc;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+
+
 
 .rating-toggle button[aria-pressed="true"] {
     background-color: #f6ebd6;
