@@ -679,3 +679,42 @@ form textarea:focus {
    margin: 0 auto;
 }
 
+.future-visits {
+    max-width: 900px;
+    margin: 24px auto;
+    border: 2px solid #5c3926;
+    border-radius: 12px;
+    background: #fffdf8;
+    overflow: hidden;
+}
+
+.future-visits summary {
+    padding: 14px 18px;
+    background: #ffbf7c;
+    color: #5c3926;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.future-visits summary:hover {
+    background: #f6ab5c;
+}
+
+.future-visits[open] summary {
+    border-bottom: 1px solid #d6c9b4;
+}
+
+.future-visits-content {
+    padding: 16px 20px;
+}
+
+.future-visits-content h2 {
+    margin-top: 0;
+    color: #5c3926;
+}
+
+.future-visits-content ul {
+    padding-left: 22px;
+    line-height: 1.8;
+}
+
