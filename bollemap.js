@@ -1,10 +1,3 @@
-const menuButton = document.getElementById("menu-button")
-const sidebar = document.getElementById("sidebar")
-
-menuButton.addEventListener("click", () => {
-    //When button is clicked toggle giving sidebar the class "open"
-    sidebar.classList.toggle("open");
-});
 
 const map = L.map("map").setView([55.6867, 12.5700], 12);
 
