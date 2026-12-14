@@ -191,6 +191,8 @@ header img:hover {
         top: 100%;
         right: 0;
     }
+
+
     /* When the button is clicked, the sidebar toggles a class onto it called "open",
      we select it with #sidebar.open, then show the sidebar*/
     #sidebar.open { display: flex; }
@@ -679,3 +681,95 @@ form textarea:focus {
    margin: 0 auto;
 }
 
+#review-table {
+    background-color: #f8f1de;
+    margin: 40px;
+    padding: 30px;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.table-container {
+    background-color: white;
+    border-radius: 15px;
+    padding: 20px;
+    overflow-x: auto;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#review-table h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#bmo-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: "fredoka", sans-serif;
+    text-align: center;
+    background-color: white;
+    font-size: 13px;
+}
+
+#bmo-table th {
+    background-color: #efbe85;
+    padding: 15px;
+    white-space: nowrap;
+}
+
+#bmo-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e5d8c3;
+}
+
+#bmotable tbody tr:nth-child(even){
+    background-color: #f8f1de;
+}
+
+
+
+@media (max-width: 768px) {
+    #review-table {
+        margin: 20px 10px;
+        padding: 10px;
+    }
+
+    #revies-table h2 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .table-container {
+        padding: 5px;
+        overflow-x: auto;
+    }
+
+    #bmo-table {
+        font-size: 14px;
+    }
+
+    #bmo-table {
+        font-size: 14px;
+    }
+
+    #bmo-table th, #bmo-table td {
+        padding: 10px;
+    }
+
+    #formula {
+        margin: 20px 10px;
+        padding: 15px;
+    }
+
+    #formel-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .bmoformel, .kitscore {
+        padding. 15px;
+    }
+}
