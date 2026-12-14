@@ -86,7 +86,7 @@ body {
 #overview-description {
     position: relative;
     min-height: 500px;
-    background-color: #fff3dc;
+    background-color: #FAEBD7; /* ai helped here */
     padding: 0;
     margin: 0;
     border-radius: 0;
@@ -140,24 +140,25 @@ header img:hover {
     html, header {
         background-image: url("texture.png");
         background-repeat: repeat;
+        background-size: 300px; /* ai helped here */
         background-attachment: fixed; /* lines up the header's tiles with the page's */
     }
-    header img#logo{
-        height: 70px;
-    }
-    
+    /* ai helped here */
+    header img#logo,
     header img#BMOtext{
-        height: 70px;
-        /* dead middle of the header, no matter what's left and right of it */
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
+        height: clamp(48px, 18vw, 70px);
+    }
+
+    /* ai helped here */
+    header img#BMOtext{
+        position: static;
     }
 
     /* the link around the logo + text: keep them side by side, no underline */
     header a {
         display: flex;
         align-items: center;
+        gap: 8px; /* ai helped here */
         text-decoration: none;
     }
     body {
@@ -269,12 +270,22 @@ header img:hover {
 
 }
 
+/* ai helped here */
+@media (min-width: 440px) and (max-width: 768px) {
+    header img#BMOtext {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
 /* PC (screens wider than 768px) */
 @media (min-width: 769px) {
 
     html, header {
         background-image: url("texture.png");
         background-repeat: repeat;
+        background-size: 300px; /* ai helped here */
         background-attachment: fixed;
     }
 
@@ -352,8 +363,9 @@ header img:hover {
     #bollemap-section  { background: url("kop-samlet.png") center / contain no-repeat; }
     #next-stop-section { background: url("bolle-samlet.png") center / contain no-repeat; }
 
-    #bollemap-section  { margin-left: 10%; margin-right: auto; }  /* mug goes left */
-    #next-stop-section { margin-right: 10%; margin-left: auto; margin-bottom: 40px; }  /* bun goes right */
+    /* ai helped here */
+    #bollemap-section  { margin-left: max(10%, calc(50% - 800px)); margin-right: auto; }
+    #next-stop-section { margin-right: max(10%, calc(50% - 800px)); margin-left: auto; margin-bottom: 40px; }
 
     footer {
         display: flex;
@@ -380,7 +392,7 @@ header img:hover {
 }
 
 .stat-box {
-    background-color: antiquewhite;
+    background-color: #FAEBD7; /* ai helped here */
     border-radius: 12px;
     padding: 20px;
     text-align: center;
@@ -423,7 +435,7 @@ header img:hover {
 
 .bollemap-panel {
     padding: 0.75rem;
-    background-color: #faf6ea;
+    background-color: #FAEBD7; /* ai helped here */
     border: 1px solid #d6c9b4;
     border-radius: 0.75rem;
     display: grid;
@@ -491,7 +503,7 @@ header img:hover {
 }
 
 #bollebase-intro {
-    background-color: #fff3dc;
+    background-color: #FAEBD7; /* ai helped here */
     text-align: center;
     max-width: 1100px;
     margin: 40px auto;
@@ -516,7 +528,7 @@ header img:hover {
 }
 
 .chart-box1, .chart-box2, .chart-box3 {
-    background-color: #fff3dc;
+    background-color: #FAEBD7; /* ai helped here */
     max-width: 1100px;
     margin: 40px auto;
     padding: 30px;
@@ -546,7 +558,7 @@ header img:hover {
 }
 
 #formula {
-    background-color: #fff3dc;
+    background-color: #FAEBD7; /* ai helped here */
     max-width: 1100px;
     margin: 40px auto;
     padding: 30px;
@@ -572,7 +584,7 @@ header img:hover {
 }
 
 .bmobeskrivelse, .kitbeskrivelse {
-    background-color: #fff3dc;
+    background-color: #FAEBD7; /* ai helped here */
     padding: 15px;
     border-radius: 10px;
     margin-top: 15px;
