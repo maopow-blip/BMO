@@ -683,6 +683,105 @@ form textarea:focus {
     outline-offset: 2px;
 }
 
+/* checkbox + Send button side by side */
+.send-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.konkurrence {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+    font-size: 0.85rem;
+    color: #5c3926;
+    cursor: pointer;
+    background: #FAEBD7;       /* same cream box as the other text boxes */
+    padding: 10px 12px;
+    border-radius: 12px;
+}
+
+/* Mobile: checkbox box on top, Send button underneath, both full width */
+@media (max-width: 768px) {
+    .send-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .konkurrence {
+        font-size: 0.95rem;
+    }
+
+    .future-visits {
+        margin-top: 20px;
+    }
+}
+
+/* checkbox in the same look as the text fields and .button */
+form .konkurrence input[type="checkbox"] {
+    appearance: none;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    background-color: #fff3dc;
+    border: 2px solid #5c3926;
+    border-radius: 6px;
+    box-shadow: 0 2px 0 #5c3926;
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+}
+
+form .konkurrence input[type="checkbox"]:hover {
+    background-color: #ffbf7c;
+}
+
+form .konkurrence input[type="checkbox"]:checked {
+    background-color: #ffbf7c;
+}
+
+/* the tick mark */
+form .konkurrence input[type="checkbox"]:checked::before {
+    content: "";
+    width: 6px;
+    height: 11px;
+    border: solid #5c3926;
+    border-width: 0 3px 3px 0;
+    transform: translateY(-2px) rotate(45deg);
+}
+
+/* box around "Se alle planlagte steder", same as the intro box */
+.future-visits {
+    background: #FAEBD7;
+    max-width: 500px;
+    margin: 30px auto 0;
+    padding: 15px;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+.future-visits summary {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #5c3926;
+    cursor: pointer;
+}
+
+.future-visits summary:hover {
+    color: #b9692e;
+}
+
+.future-visits ul {
+    list-style: none;
+    padding: 0;
+    line-height: 1.6;
+}
+
 #main-fremtidig-besøg section {
     background: #FAEBD7;
     padding: 15px;
